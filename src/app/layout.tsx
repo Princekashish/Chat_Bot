@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { UserProvider } from "@/context/UserContext";
+import { ChatbotProvider } from "@/context/ChatbotContex";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,12 +24,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
+  return ( 
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#EFF8FF]`} suppressHydrationWarning
       >
-        {children}
+        <UserProvider>
+          <ChatbotProvider>
+            {children}
+          </ChatbotProvider>
+        </UserProvider>
       </body>
     </html>
   );
